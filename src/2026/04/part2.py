@@ -38,7 +38,7 @@ def main(filename):
     return result
 
 
-print('Part 1')
+print('Part 2')
 print('Test result', main('test.txt'))
 print('Sample result', main('sample.txt'))
 print('Main result', main('input.txt'))
