@@ -11,11 +11,17 @@ def main(filename):
 
     matrix = np.zeros((size , size))
     for i in range(len(input)):
-        source = input[i][0]
-        targets = input[i][1:]
+        source = int(input[i][0])
+        targets = [int(n) for n in input[i][1:]]
         for target in targets:
-            matrix[int(source), int(target)] = 1
-            matrix[int(target), int(source)] = 1
+            for j in range(len(matrix[source])):
+                if matrix[source, j] != 0:
+                    matrix[source, j] += 1
+            for j in range(len(matrix[source])):
+                if matrix[j, source] != 0:
+                    matrix[j, source] += 1
+            matrix[source, target] += 1
+            matrix[target, source] += 1
 
     # fix me
     row_sums = np.sum(matrix, axis=1)
